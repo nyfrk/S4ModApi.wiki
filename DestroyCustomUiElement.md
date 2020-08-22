@@ -1,0 +1,55 @@
+#  ISettlers4Api::DestroyCustomUiElement method
+
+This method will release resources allocated by [ISettlers4Api::CreateCustomUiElement](CreateCustomUiElement) or [ISettlers4Api::ShowMessageBox](ShowMessageBox). 
+
+
+
+## Syntax
+
+```cpp
+BOOL ISettlers4Api::DestroyCustomUiElement(
+	S4CUSTOMUI handle
+);
+```
+
+
+
+## Parameters
+
+`handle`
+
+A handle to a custom UI handle. This is the return value of [ISettlers4Api::CreateCustomUiElement](CreateCustomUiElement) or [ISettlers4Api::ShowMessageBox](ShowMessageBox).
+
+
+
+## Return value
+
+This method will return **TRUE** if the element could be destroyed. Otherwise it will return **FALSE**. 
+
+
+
+## Remarks
+
+none
+
+
+
+## Requirements
+
+|                       |                |
+| --------------------- | -------------- |
+| **Minimum API Level** | 1              |
+| **Target Edition**    | Any            |
+| **Header**            | S4ModApi.h |
+| **Library**           | S4ModApi.lib   |
+| **DLL**               | S4ModApi.dll   |
+
+
+
+## See also
+
+[ISettlers4Api](ISettlers4Api)
+
+[ISettlers4Api::CreateCustomUiElement](CreateCustomUiElement)
+
+[ISettlers4Api::ShowMessageBox](ShowMessageBox)
