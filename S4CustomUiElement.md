@@ -65,6 +65,7 @@ The *flags* member can be one or more of the following values.
 | **S4_CUSTOMUIFLAGS_TYPE_TOGGLE**<br />16             | If specified the custom UI element will be a toggle button.  |
 | **S4_CUSTOMUIFLAGS_RESET_ON_HIDE**<br />32           | If specified the custom UI element will reset its state to S4_CUSTOM_UI_UNSELECTED whenever it becomes shown. |
 | **S4_CUSTOMUIFLAGS_NO_PILLARBOX**<br />64            | If specified the renderer will ignore the pillarboxes and draw directly onto the client area at the specified *x* and *y* coordinates. |
+| **S4_CUSTOMUIFLAGS_TRANSPARENT**<br />128            | If specified the images are expected to be RGBA32 images and they will be alpha blended. |
 
 `x`
 
