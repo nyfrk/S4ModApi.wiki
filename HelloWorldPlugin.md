@@ -23,7 +23,7 @@ This will install the latest MSVC Buildtools for x64/x86 development which is v1
 
 4. In the Configuration properties select **Advanced** and change the Target File Extension from .dll to **.asi**
 
-5. [Dowload a release of the S4ModApi Library](https://github.com/nyfrk/S4ModApi/releases).
+5. [Download a release of the S4ModApi Library](https://github.com/nyfrk/S4ModApi/releases).
 6. Unpack the **S4ModApi.lib** and all the headers to C:/Users/[USERNAME]/source/repos/HelloWorld/HelloWorld. That is the directory that also contains your dllmain.cpp file. You can save the files to a dedicated directory. However for the sake of simplicity we will install the library directly to the project source.
 
 To use the S4ModApi add the following lines to your source files: 

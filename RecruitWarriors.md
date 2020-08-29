@@ -10,7 +10,8 @@ Let a building start or stop recruiting warriors.
 BOOL ISettlers4Api::RecruitWarriors(
 	DWORD building, 
 	S4_SETTLER_TYPE_ENUM unit, 
-	INT amount
+	INT amount,
+	DWORD player,
 );
 ```
 
@@ -20,7 +21,7 @@ BOOL ISettlers4Api::RecruitWarriors(
 
 `building`
 
-The index of the building in the settler pool that will recruit the warriors. The building must be owned by the local player and it must be a building that can recruit the desired units. See the remarks section on what buildings and units are supported by this function.
+The index of the building in the settler pool that will recruit the warriors. The building must be owned by the specified player and it must be a building that can recruit the desired units. See the remarks section on what buildings and units are supported by this function.
 
 `unit`
 
@@ -50,11 +51,11 @@ Depending on the building specified in the *building* parameter, this can be one
 | **S4_SETTLER_BLOWMAN_LV2**<br />0x2A | Barracks (Maya)     |
 | **S4_SETTLER_BLOWMAN_LV3**<br />0x2B | Barracks (Maya)     |
 | **S4_SETTLER_SQUAD_LEADER**<br />0x2C | Barracks     |
-| **S4_SETTLER_SABOTEUR**<br />0x2E | *building* parameter is ignored |
-| **S4_SETTLER_PIONEER**<br />0x2F | *building* parameter is ignored |
-| **S4_SETTLER_THIEF**<br />0x30 | *building* parameter is ignored |
-| **S4_SETTLER_GEOLOGIST**<br />0x31 | *building* parameter is ignored |
-| **S4_SETTLER_GARDENER**<br />0x32 | *building* parameter is ignored |
+| **S4_SETTLER_SABOTEUR**<br />0x2E | *building* parameter is eco sector |
+| **S4_SETTLER_PIONEER**<br />0x2F | *building* parameter is eco sector |
+| **S4_SETTLER_THIEF**<br />0x30 | *building* parameter is eco sector |
+| **S4_SETTLER_GEOLOGIST**<br />0x31 | *building* parameter is eco sector |
+| **S4_SETTLER_GARDENER**<br />0x32 | *building* parameter is eco sector |
 | **S4_SETTLER_BACKPACK_LV1**<br />0x3D | Barracks (Troyan)    |
 | **S4_SETTLER_BACKPACK_LV2**<br />0x3E | Barracks (Troyan)     |
 | **S4_SETTLER_BACKPACK_LV3**<br />0x3F | Barracks (Troyan)     |
@@ -72,6 +73,10 @@ The amount of units that you want to queue for recruitment. This value is beside
 | 5     | Add five units to the queue.                                 |
 | 100   | The game will interpret this as infinity and will never decrease the queue. |
 
+`player`
+
+The player who issues the command. Use 0 (zero) to issue this event as the local player.
+
 
 
 ## Return value
@@ -84,36 +89,11 @@ If this method could append the event successfully it will return **TRUE**. If a
 
 The corresponding network event id for the barracks and dark temple recruitment is ID 5047.
 
-Currently the following building types and units are supported.
-
-| Recruitable Units            | Building    |
-| ---------------------------- | ----------- |
-| Swordman (Lv1 to 3)          | Barracks    |
-| Bowman (Lv1 to 3)            | Barracks    |
-| Medic (Lv1 to 3) (Roman)     | Barracks    |
-| Axeman (Lv1 to 3) (Viking)   | Barracks    |
-| Blowman (Lv1 to 3) (Maya)    | Barracks    |
-| Backpack (Lv1 to 3) (Trojan) | Barracks    |
-| Squad Leader                 | Barracks    |
-| Dark Warrior (Dark Tribe)    | Dark Temple |
-| Acid Thrower (Dark Tribe)    | Dark Temple |
-
-
 
 The following building types and units will be supported in the future.
 
 | Recruitable Units          | Building / Unit                                              |
 | -------------------------- | ------------------------------------------------------------ |
-| Warmachine                 | Vehicle Hall                                                 |
-| Trading Cart               | Vehicle Hall                                                 |
-| Warship                    | Shipyard                                                     |
-| Ferry                      | Shipyard                                                     |
-| Warship                    | Shipyard                                                     |
-| Saboteur                   |                                                              |
-| Pioneer                    |                                                              |
-| Thief                      |                                                              |
-| Geologist                  |                                                              |
-| Gardener                   |                                                              |
 | Settler                    | Saboteur<br />Pioneer<br />Thief<br />Geologist<br />Gardener |
 | Dark Gardener (Dark Tribe) |                                                              |
 | Dark Shaman (Dark Tribe)   |                                                              |
@@ -126,7 +106,7 @@ The following building types and units will be supported in the future.
 |                       |                |
 | --------------------- | -------------- |
 | **Minimum API Level** | 1              |
-| **Target Edition**    | History Edition |
+| **Target Edition**    | Any |
 | **Header**            | S4ModApi.h |
 | **Library**           | S4ModApi.lib   |
 | **DLL**               | S4ModApi.dll   |

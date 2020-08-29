@@ -12,7 +12,8 @@ BOOL ISettlers4Api::SendWarriors(
 	INT y, 
 	S4_MOVEMENT_ENUM mode, 
 	PWORD warriors, 
-	SIZE_T countOfWarriors
+	SIZE_T countOfWarriors,
+	DWORD player
 );
 ```
 
@@ -47,6 +48,10 @@ A pointer to a WORD array of the settler IDs that are to be commanded. The units
 `countOfWarriors`
 
 The number of elements in the *warriors* array.
+
+`player`
+
+The player who issues the command. Use 0 (zero) to issue this event as the local player.
 
 
 
