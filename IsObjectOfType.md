@@ -9,7 +9,7 @@ Checks whether a specified object in the settler pool is of a specific type.
 ```cpp
 BOOL ISettlers4Api::IsObjectOfType(
 	WORD object, 
-    S4_OBJECT_TYPE type
+  S4_OBJECT_TYPE type
 );
 ```
 
