@@ -65,6 +65,14 @@ The **ISettlers4Api** interface has these methods.
 | [ISettlers4Api::GetSelection](GetSelection)                  | Get the current selection.                                   |
 | [ISettlers4Api::RemoveSelection](RemoveSelection)            | Remove units from the current selection.                     |
 | [ISettlers4Api::StartBuildingPlacement](StartBuildingPlacement) | Select the placement of a new building.                      |
+| [ISettlers4Api::RevealWorldMap](RevealWorldMap)              | Remove the fog of war.                                       |
+| [ISettlers4Api::SetZoom](SetZoom)                            | Change the zoom level.                                       |
+| [ISettlers4Api::ShowTextMessage](ShowTextMessage)            | Show a message in the bottom left notification box.          |
+| [ISettlers4Api::GetPlayerTribe](GetPlayerTribe)              | Get the tribe of a player.                                   |
+| **Scripting**                                                | *(These functions will very likely desync multiplayer games and are therefore only useful for scripting)* |
+| [ISettlers4Api::AddSettlers](AddSettlers)                    | Spawn settlers.                                              |
+| [ISettlers4Api::SetWorldCursor](SetWorldCursor)              | Set the world cursor to a specific location.                 |
+| [ISettlers4Api::DeleteWorldCursor](DeleteWorldCursor)        | Remove the world cursor.                                     |
 
 
 
