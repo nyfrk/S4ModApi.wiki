@@ -65,7 +65,7 @@ The *flags* member can be one or more of the following values.
 | **S4_CUSTOMUIFLAGS_TYPE_TOGGLE**<br />16             | If specified the custom UI element will be a toggle button.  |
 | **S4_CUSTOMUIFLAGS_RESET_ON_HIDE**<br />32           | If specified the custom UI element will reset its state to S4_CUSTOM_UI_UNSELECTED whenever it becomes shown. |
 | **S4_CUSTOMUIFLAGS_NO_PILLARBOX**<br />64            | If specified the renderer will ignore the pillarboxes and draw directly onto the client area at the specified *x* and *y* coordinates. |
-| **S4_CUSTOMUIFLAGS_TRANSPARENT**<br />128            | If specified the images are expected to be RGBA32 images and they will be alpha blended. |
+| **S4_CUSTOMUIFLAGS_TRANSPARENT**<br />128            | If specified the images are expected to be ARGB32 images with premultiplied alpha channel. They will be alpha blended. See Remarks section on how to create these images. |
 
 `x`
 
@@ -83,9 +83,11 @@ A UI filter that makes the custom UI element show if and only if the specified u
 
 A pointer to a [S4UiCallbackProc](S4UiCallbackProc) that is called whenever the state of the custom control changes. Set it to **NULL** if you do not need it. 
 
+
+
 ## Remarks
 
-none
+When **S4_CUSTOMUIFLAGS_TRANSPARENT** is used you must provide an ARGB32 bitmap with premultiplied alpha channel instead of a RGB24 bitmap. To create such an image you cannot use Microsoft Paint as it only supports up to 24 bits per pixel. You can use the free Software [Pixelformer](http://www.qualibyte.com/pixelformer/download.html) instead to quickly convert a wide range of image types to premultiplied ARGB32 bitmaps. 
 
 
 
