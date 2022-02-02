@@ -64,3 +64,7 @@ none
 
 [ISettlers4Api::ClearSelection](ClearSelection)
 
+[ISettlers4Api::SetMaxSelection](SetMaxSelection)
+
+[ISettlers4Api::GetMaxSelection](GetMaxSelection)
+
