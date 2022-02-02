@@ -31,6 +31,10 @@ The **ISettlers4Api** interface has these methods.
 | [ISettlers4Api::AddMouseListener](AddMouseListener)          | Register a mouse button listener whose callback will be called whenever mouse buttons or the mouse wheel is triggered. |
 | [ISettlers4Api::AddSettlerSendListener](AddSettlerSendListener) | Register a settler send listener whose callback will be called whenever the player commands units. |
 | [ISettlers4Api::AddTickListener](AddTickListener)            | Register a tick listener whose callback will be called whenever a tick is being processed. The game runs at 14 ticks per second (gamespeed 1x). |
+| ISettlers4Api::AddLuaOpenListener                            | Register a listener whose callback will be called whenever the game calls its lua_open function. |
+| ISettlers4Api::AddBltListener                                |                                                              |
+| ISettlers4Api::AddEntityListener                             |                                                              |
+| ISettlers4Api::AddGuiBltListener                             |                                                              |
 | **UI**                                                       |                                                              |
 | [ISettlers4Api::GetHwnd](GetHwnd)                            | Get the HWND of the game window.                             |
 | [ISettlers4Api::GetHoveringUiElement](GetHoveringUiElement)  | Get the UI element that the cursor is currently hovering over. |
@@ -64,15 +68,124 @@ The **ISettlers4Api** interface has these methods.
 | [ISettlers4Api::ClearSelection](ClearSelection)              | Clear the current selection.                                 |
 | [ISettlers4Api::GetSelection](GetSelection)                  | Get the current selection.                                   |
 | [ISettlers4Api::RemoveSelection](RemoveSelection)            | Remove units from the current selection.                     |
-| [ISettlers4Api::StartBuildingPlacement](StartBuildingPlacement) | Select the placement of a new building.                      |
+| [ISettlers4Api::SetMaxSelection](SetMaxSelection)            | Set the maximum amount of settlers the player can select.    |
+| [ISettlers4Api::GetMaxSelection](GetMaxSelection)            | Get the maximum amount of settlers the player can select.    |
+| [ISettlers4Api::StartBuildingPlacement](StartBuildingPlacement) | Start the placement of a new building.                       |
 | [ISettlers4Api::RevealWorldMap](RevealWorldMap)              | Remove the fog of war.                                       |
 | [ISettlers4Api::SetZoom](SetZoom)                            | Change the zoom level.                                       |
 | [ISettlers4Api::ShowTextMessage](ShowTextMessage)            | Show a message in the bottom left notification box.          |
 | [ISettlers4Api::GetPlayerTribe](GetPlayerTribe)              | Get the tribe of a player.                                   |
-| **Scripting**                                                | *(These functions will very likely desync multiplayer games and are therefore only useful for scripting)* |
-| [ISettlers4Api::AddSettlers](AddSettlers)                    | Spawn settlers.                                              |
+| [ISettlers4Api::GetLocalPlayer](GetLocalPlayer)              | Get the identifier of the local player.                      |
+| **Scripting**                                                | *Functions derived from lua scripting engine*                |
+| [ISettlers4Api::SettlersAdd](SettlersAdd)                    | Spawn settlers.                                              |
 | [ISettlers4Api::SetWorldCursor](SetWorldCursor)              | Set the world cursor to a specific location.                 |
 | [ISettlers4Api::DeleteWorldCursor](DeleteWorldCursor)        | Remove the world cursor.                                     |
+| ISettlers4Api::BuildingsAdd                                  |                                                              |
+| ISettlers4Api::BuildingsAmount                               |                                                              |
+| ISettlers4Api::BuildingsCrush                                |                                                              |
+| ISettlers4Api::BuildingsDelete                               |                                                              |
+| ISettlers4Api::BuildingsExistsBuildingInArea                 |                                                              |
+| ISettlers4Api::BuildingsGetFirstBuilding                     |                                                              |
+| ISettlers4Api::BuildingsGetInhabitantAmount                  |                                                              |
+| ISettlers4Api::BuildingsGetTarget                            |                                                              |
+| ISettlers4Api::BuildingsIsSelected                           |                                                              |
+| ISettlers4Api::DarkTribeAddManakopter                        |                                                              |
+| ISettlers4Api::DarkTribeFlyTo                                |                                                              |
+| ISettlers4Api::AIActivate                                    |                                                              |
+| ISettlers4Api::MakeDark                                      |                                                              |
+| ISettlers4Api::MakeGreen                                     |                                                              |
+| ISettlers4Api::EffectsAdd                                    |                                                              |
+| ISettlers4Api::ArePlayerAreasConnected                       |                                                              |
+| ISettlers4Api::GameDefaultGameEndCheck                       |                                                              |
+| ISettlers4Api::DisableLastNPlayersInStatistic                |                                                              |
+| ISettlers4Api::EnableLandExploredCheck                       |                                                              |
+| ISettlers4Api::FindAnyUnit                                   |                                                              |
+| ISettlers4Api::GetAmountOfTreesInArea                        |                                                              |
+| ISettlers4Api::GetDifficulty                                 |                                                              |
+| ISettlers4Api::GetNumberOfSquaresWithDarkLand                |                                                              |
+| ISettlers4Api::GetOffenceFightingStrength                    |                                                              |
+| ISettlers4Api::HasPlayerLost                                 |                                                              |
+| ISettlers4Api::IsAlmostAllLandExplored                       |                                                              |
+| ISettlers4Api::IsAreaDarkLand                                |                                                              |
+| ISettlers4Api::IsAreaGreen                                   |                                                              |
+| ISettlers4Api::IsAreaOwned                                   |                                                              |
+| ISettlers4Api::GetNumberOfPlayers                            |                                                              |
+| ISettlers4Api::GetPlayerTribe                                |                                                              |
+| ISettlers4Api::ResetFogging                                  |                                                              |
+| ISettlers4Api::SetAlliesDontRevealFog                        |                                                              |
+| ISettlers4Api::SetFightingStrength                           |                                                              |
+| ISettlers4Api::ShowClock                                     |                                                              |
+| ISettlers4Api::Time                                          |                                                              |
+| ISettlers4Api::GoodsAddPileEx                                |                                                              |
+| ISettlers4Api::GoodsAmount                                   |                                                              |
+| ISettlers4Api::GoodsDelete                                   |                                                              |
+| ISettlers4Api::GoodsGetAmountInArea                          |                                                              |
+| ISettlers4Api::MagicCastSpell                                |                                                              |
+| ISettlers4Api::MagicIncreaseMana                             |                                                              |
+| ISettlers4Api::MapAddDecoObject                              |                                                              |
+| ISettlers4Api::MapDeleteDecoObject                           |                                                              |
+| ISettlers4Api::MapSize                                       |                                                              |
+| ISettlers4Api::MapPointIsOnScreen                            |                                                              |
+| ISettlers4Api::MapSetScreenPos                               |                                                              |
+| ISettlers4Api::SettlersAddToFerry                            |                                                              |
+| ISettlers4Api::SettlersAmount                                |                                                              |
+| ISettlers4Api::SettlersAmountInArea                          |                                                              |
+| ISettlers4Api::SettlersIsSelected                            |                                                              |
+| ISettlers4Api::SettlersKillSelectableSettlers                |                                                              |
+| ISettlers4Api::SettlersProductionAmount                      |                                                              |
+| ISettlers4Api::SettlersSetHealthInArea                       |                                                              |
+| ISettlers4Api::StatisticBuildingsCaptured                    |                                                              |
+| ISettlers4Api::StatisticGoodsProduced                        |                                                              |
+| ISettlers4Api::StatisticLandOwnedByPlayer                    |                                                              |
+| ISettlers4Api::StatisticManaCollected                        |                                                              |
+| ISettlers4Api::StatisticMushroomFarmsDestroyed               |                                                              |
+| ISettlers4Api::StatisticServantsFreed                        |                                                              |
+| ISettlers4Api::StatisticSpellsCast                           |                                                              |
+| ISettlers4Api::StatisticUnitsDestroyed                       |                                                              |
+| ISettlers4Api::ClearMarker                                   |                                                              |
+| ISettlers4Api::PressButton                                   |                                                              |
+| ISettlers4Api::SelectNextBuilding                            |                                                              |
+| ISettlers4Api::SetMarker                                     |                                                              |
+| ISettlers4Api::VehiclesAdd                                   |                                                              |
+| ISettlers4Api::VehiclesAddWheelerToFerry                     |                                                              |
+| ISettlers4Api::VehiclesAmount                                |                                                              |
+| ISettlers4Api::VehiclesAmountInArea                          |                                                              |
+| ISettlers4Api::VehiclesGetFerryCargoInArea                   |                                                              |
+| ISettlers4Api::VehiclesGetHealth                             |                                                              |
+| ISettlers4Api::VehiclesIsSelected                            |                                                              |
+| ISettlers4Api::VehiclesKill                                  |                                                              |
+| ISettlers4Api::SetGround                                     |                                                              |
+| **Entity**                                                   |                                                              |
+| ISettlers4Api::EntityGetClass                                |                                                              |
+| ISettlers4Api::EntityGetPosition                             |                                                              |
+| ISettlers4Api::EntitygGetDirection                           |                                                              |
+| ISettlers4Api::EntityGetHealth                               |                                                              |
+| ISettlers4Api::EntityGetMaxHealth                            |                                                              |
+| ISettlers4Api::EntityGetTribe                                |                                                              |
+| ISettlers4Api::EntityTreeGetType                             |                                                              |
+| ISettlers4Api::EntityPileGetType                             |                                                              |
+| ISettlers4Api::EntityDecoGetType                             |                                                              |
+| ISettlers4Api::EntityPileGetAmount                           |                                                              |
+| ISettlers4Api::EntitySettlerGetType                          |                                                              |
+| ISettlers4Api::EntityVehicleGetType                          |                                                              |
+| ISettlers4Api::EntityAnimalGetType                           |                                                              |
+| ISettlers4Api::EntityBuildingGetType                         |                                                              |
+| ISettlers4Api::EntityStoneGetLevel                           |                                                              |
+| ISettlers4Api::EntityGetRole                                 |                                                              |
+| ISettlers4Api::EntitygGetRoleClass                           |                                                              |
+| ISettlers4Api::EntitygGetOwner                               |                                                              |
+| **Landscape**                                                |                                                              |
+| ISettlers4Api::LandscapeGetHeight                            |                                                              |
+| ISettlers4Api::LandscapeGetType                              |                                                              |
+| ISettlers4Api::LandscapeIsPond                               |                                                              |
+| ISettlers4Api::LandscapeIsDarkLand                           |                                                              |
+| ISettlers4Api::LandscapeIsDarkLandBorder                     |                                                              |
+| ISettlers4Api::LandscapeGetFogOfWar                          |                                                              |
+| ISettlers4Api::LandscapeIsFoundingStone                      |                                                              |
+| ISettlers4Api::LandscapeGetResource                          |                                                              |
+| ISettlers4Api::LandscapeSetResource                          |                                                              |
+| ISettlers4Api::LandscapeGetObject                            |                                                              |
+| ISettlers4Api::LandscapeGetOwner                             |                                                              |
 
 
 

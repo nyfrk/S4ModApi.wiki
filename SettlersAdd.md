@@ -1,14 +1,14 @@
-#  ISettlers4Api::AddSettlers method
+#  ISettlers4Api::SettlersAdd method
 
-Start a building on a specified position. This is the same event that is issued when the player starts a building.
+Add Settlers to the world.
 
 
 
 ## Syntax
 
 ```cpp
-BOOL ISettlers4Api::AddSettlers(
-	S4_OBJECT_TYPE settlerType, 
+BOOL ISettlers4Api::SettlersAdd(
+	S4_SETTLER_ENUM settlerType, 
     DWORD amount,
 	INT x, 
 	INT y,
@@ -22,7 +22,7 @@ BOOL ISettlers4Api::AddSettlers(
 
 `settlerType`
 
-The settler type you want to spawn. See [ISettlers4Api::IsObjectOfType](IsObjectOfType) for a list of possible settler types.
+The settler type you want to spawn. See [ISettlers4Api::S4_SETTLER_ENUM](S4_SETTLER_ENUM) for a list of possible settler types.
 
 `amount`
 
