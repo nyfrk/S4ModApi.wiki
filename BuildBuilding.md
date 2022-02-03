@@ -8,7 +8,7 @@ Start a building on a specified position. This is the same event that is issued 
 
 ```cpp
 BOOL ISettlers4Api::BuildBuilding(
-	S4_OBJECT_TYPE buildingType, 
+	S4_BUILDING_ENUM buildingType, 
 	INT x, 
 	INT y,
 	DWORD player
@@ -21,7 +21,7 @@ BOOL ISettlers4Api::BuildBuilding(
 
 `buildingType`
 
-The building type you want to start the building. See [ISettlers4Api::IsObjectOfType](IsObjectOfType) for a list of possible building types.
+The building type you want to start the building. See [S4_BUILDING_ENUM](S4_BUILDING_ENUM) for a list of possible building types.
 
 `x`
 

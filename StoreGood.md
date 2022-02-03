@@ -9,7 +9,7 @@ Specifies what goods a storage shall store.
 ```cpp
 BOOL ISettlers4Api::StoreGood(
 	DWORD building, 
-	S4_OBJECT_TYPE good, 
+	S4_GOOD_ENUM good, 
 	BOOL enable,
 	DWORD player
 );
@@ -25,7 +25,7 @@ The index of the building whose storage settings are being changed. The player s
 
 `good`
 
-The good type you want to start or stop storing. See [ISettlers4Api::IsObjectOfType](IsObjectOfType) for a list of possible good types. The building should be able to store the specified good.
+The good type you want to start or stop storing. See [S4_GOOD_ENUM](S4_GOOD_ENUM) for a list of possible good types. The building should be able to store the specified good.
 
 `enable`
 
@@ -53,7 +53,7 @@ The corresponding network event id of the command is ID 5044.
 
 |                       |                |
 | --------------------- | -------------- |
-| **Minimum API Level** | 1              |
+| **Minimum API Level** | 2             |
 | **Target Edition**    | Any            |
 | **Header**            | S4ModApi.h |
 | **Library**           | S4ModApi.lib   |

@@ -7,7 +7,7 @@ Get the tribe identifier of a player.
 ## Syntax
 
 ```cpp
-S4_OBJECT_TYPE ISettlers4Api::GetPlayerTribe(
+S4_TRIBE_ENUM ISettlers4Api::GetPlayerTribe(
 	DWORD player
 );
 ```
@@ -26,14 +26,14 @@ The player who issues the command. Use 0 (zero) to issue this event as the local
 
 The method will return one of the following values. 
 
-| Value                             | Description                                            |
-| --------------------------------- | ------------------------------------------------------ |
-| **S4_OBJECT_TRIBE_NONE**<br />2   | An error occured and the tribe could not be retrieved. |
-| **S4_OBJECT_TRIBE_ROMAN**<br />4  | The player is playing the romans.                      |
-| **S4_OBJECT_TRIBE_VIKING**<br />5 | The player is playing the vikings.                     |
-| **S4_OBJECT_TRIBE_MAYA**<br />6   | The player is playing the mayas.                       |
-| **S4_OBJECT_TRIBE_DARK**<br />7   | The player is playing the vikings.                     |
-| **S4_OBJECT_TRIBE_TROJAN**<br />8 | The player is playing the trojans.                     |
+| Value                      | Description                                            |
+| -------------------------- | ------------------------------------------------------ |
+| **S4_TRIBE_NONE**<br />255 | An error occured and the tribe could not be retrieved. |
+| **S4_TRIBE_ROMAN**<br />0  | The player is playing the romans.                      |
+| **S4_TRIBE_VIKING**<br />1 | The player is playing the vikings.                     |
+| **S4_TRIBE_MAYA**<br />2   | The player is playing the mayas.                       |
+| **S4_TRIBE_DARK**<br />3   | The player is playing the vikings.                     |
+| **S4_TRIBE_TROJAN**<br />4 | The player is playing the trojans.                     |
 
 
 
@@ -59,6 +59,6 @@ none
 
 [ISettlers4Api](ISettlers4Api)
 
-[ISettlers4Api::IsObjectOfType](IsObjectOfType)
+[S4_TRIBE_ENUM](S4_TRIBE_ENUM)
 
 [Game.PlayerRace (s4.muffinmar.io)](https://s4.muffinmar.io/scripts/?id=Game_PlayerRace#Game_PlayerRace)

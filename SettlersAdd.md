@@ -22,7 +22,7 @@ BOOL ISettlers4Api::SettlersAdd(
 
 `settlerType`
 
-The settler type you want to spawn. See [ISettlers4Api::S4_SETTLER_ENUM](S4_SETTLER_ENUM) for a list of possible settler types.
+The settler type you want to spawn. See [S4_SETTLER_ENUM](S4_SETTLER_ENUM) for a list of possible settler types.
 
 `amount`
 

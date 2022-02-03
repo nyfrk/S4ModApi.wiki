@@ -1,6 +1,6 @@
 #  ISettlers4Api::RecruitWarriors method
 
-Let a building start or stop recruiting warriors. 
+Let a building start or stop recruiting settlers. See [ISettlers4Api::RecruitVehicle](RecruitVehicle) if you want to recruit vehicles.
 
 
 
@@ -9,7 +9,7 @@ Let a building start or stop recruiting warriors.
 ```cpp
 BOOL ISettlers4Api::RecruitWarriors(
 	DWORD building, 
-	S4_SETTLER_TYPE_ENUM unit, 
+	S4_SETTLER_ENUM unit, 
 	INT amount,
 	DWORD player,
 );
@@ -25,14 +25,10 @@ The index of the building in the settler pool that will recruit the warriors. Th
 
 `unit`
 
-Depending on the building specified in the *building* parameter, this can be one of the following values.
+Depending on the building specified in the *building* parameter, this can be one of the following values. See [S4_SETTLER_ENUM](S4_SETTLER_ENUM) for a complete list of settlers that this method may start to recruit.
 
 | Value                              | Building Type |
 | ---------------------------------- | ------------ |
-| **S4_SETTLER_WARSHIP**<br />0x01      | Shipyard     |
-| **S4_SETTLER_FERRY**<br />0x02        | Shipyard     |
-| **S4_SETTLER_WARMACHINE**<br />0x04   | Vehicle Hall |
-| **S4_SETTLER_TRADING_CART**<br />0x05 | Vehicle Hall |
 | **S4_SETTLER_DARK_WARRIOR**<br />0x1D | Dark Temple  |
 | **S4_SETTLER_SWORDMAN_LV1**<br />0x1D | Barracks     |
 | **S4_SETTLER_SWORDMAN_LV2**<br />0x1E | Barracks     |
@@ -105,7 +101,7 @@ The following building types and units will be supported in the future.
 
 |                       |                |
 | --------------------- | -------------- |
-| **Minimum API Level** | 1              |
+| **Minimum API Level** | 2             |
 | **Target Edition**    | Any |
 | **Header**            | S4ModApi.h |
 | **Library**           | S4ModApi.lib   |
@@ -116,3 +112,5 @@ The following building types and units will be supported in the future.
 ## See also
 
 [ISettlers4Api](ISettlers4Api)
+
+[ISettlers4Api::RecruitVehicle](RecruitVehicle)

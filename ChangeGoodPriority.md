@@ -8,7 +8,7 @@ Change the transportation priority of a good type in a specific eco sector. This
 
 ```cpp
 BOOL ISettlers4Api::ChangeGoodPriority(
-	S4_OBJECT_TYPE good,
+	S4_GOOD_ENUM good,
 	INT offset, 
 	DWORD ecosector
 	DWORD player
@@ -21,7 +21,7 @@ BOOL ISettlers4Api::ChangeGoodPriority(
 
 `good`
 
-The good type you want to change the priority. See [ISettlers4Api::IsObjectOfType](IsObjectOfType) for a list of possible good types.
+The good type you want to change the priority. See [S4_GOOD_ENUM](S4_GOOD_ENUM) for a list of possible good types.
 
 `offset`
 

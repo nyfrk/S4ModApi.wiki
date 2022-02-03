@@ -8,8 +8,8 @@ Change the good distribution percentages of the products of a building type in a
 
 ```cpp
 BOOL ISettlers4Api::ChangeGoodDistribution(
-	S4_OBJECT_TYPE good,
-	S4_OBJECT_TYPE building, 
+	S4_GOOD_ENUM good,
+	S4_BUILDING_ENUM building, 
 	INT percent, 
 	DWORD ecosector
 	DWORD player
@@ -22,11 +22,11 @@ BOOL ISettlers4Api::ChangeGoodDistribution(
 
 `good`
 
-The good type you want to change the distribution percentage. See [ISettlers4Api::IsObjectOfType](IsObjectOfType) for a list of possible good types.
+The good type you want to change the distribution percentage. See [S4_GOOD_ENUM](S4_GOOD_ENUM) for a list of possible good types.
 
 `building`
 
-The building type you want to receive the goods. See [ISettlers4Api::IsObjectOfType](IsObjectOfType) for a list of possible building types. The building should be able to consume the good specified in the *good* parameter.
+The building type you want to receive the goods. See [S4_BUILDING_ENUM](S4_BUILDING_ENUM) for a list of possible building types. The building should be able to consume the good specified in the *good* parameter.
 
 `percent`
 

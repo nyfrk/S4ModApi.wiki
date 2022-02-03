@@ -8,7 +8,7 @@ This puts the game into the building placement mode.
 
 ```cpp
 BOOL ISettlers4Api::StartBuildingPlacement(
-	S4_OBJECT_TYPE building
+	S4_BUILDING_ENUM building
 );
 ```
 
@@ -18,7 +18,7 @@ BOOL ISettlers4Api::StartBuildingPlacement(
 
 `building`
 
-The building type you want to start the placement mode for. See [ISettlers4Api::IsObjectOfType](IsObjectOfType) for a list of possible building types.
+The building type you want to start the placement mode for. See [S4_BUILDING_ENUM](S4_BUILDING_ENUM) for a list of possible building types.
 
 
 
@@ -55,3 +55,4 @@ Currently this method is not supported by the Gold Edition. This is considered a
 [ISettlers4Api](ISettlers4Api)
 
 [ISettlers4Api::BuildBuilding](BuildBuilding)
+

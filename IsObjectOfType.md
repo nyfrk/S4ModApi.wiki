@@ -2,7 +2,7 @@
 
 Checks whether a specified object in the settler pool is of a specific type.
 
-**This method is obsolete as of version 2.0. Consider using [ISettlers4Api::EntityGetClass](EntityGetClass.md).**
+**This method is obsolete as of version 2.0. Consider using [ISettlers4Api::EntityGetClass](EntityGetClass).**
 
 
 
@@ -275,4 +275,4 @@ Not every object and type is yet added to the list. Plants are very incomplete a
 
 [ISettlers4Api](ISettlers4Api)
 
-[ISettlers4Api::EntityGetClass](EntityGetClass.md)
+[ISettlers4Api::EntityGetClass](EntityGetClass)

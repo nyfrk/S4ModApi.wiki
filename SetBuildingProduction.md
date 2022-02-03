@@ -9,7 +9,7 @@ Change the production goal of a building. This is the same event that is issued 
 ```cpp
 BOOL ISettlers4Api::SetBuildingProduction(
 	DWORD building, 
-	S4_OBJECT_TYPE good, 
+	S4_GOOD_ENUM good, 
 	INT amount,
 	DWORD player
 );
@@ -25,7 +25,7 @@ The index of the building to change the production. The player should own this b
 
 `good`
 
-The good type you want to start or stop the building to produce. See [ISettlers4Api::IsObjectOfType](IsObjectOfType) for a list of possible good types. The building should be able to produce the specified good.
+The good type you want to start or stop the building to produce. See [S4_GOOD_ENUM](S4_GOOD_ENUM) for a list of possible good types. The building should be able to produce the specified good.
 
 `amount`
 
