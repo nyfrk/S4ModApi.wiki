@@ -2,6 +2,8 @@
 
 Checks whether a specified object in the settler pool is of a specific type.
 
+**This method is obsolete as of version 2.0. Consider using [ISettlers4Api::EntityGetClass](EntityGetClass.md).**
+
 
 
 ## Syntax
@@ -260,7 +262,8 @@ Not every object and type is yet added to the list. Plants are very incomplete a
 
 |                       |                 |
 | --------------------- | --------------- |
-| **Minimum API Level** | 1               |
+| **Minimum API Level** | 1          |
+| **Maximum API Level** | 1 |
 | **Target Edition**    | Any |
 | **Header**            | S4ModApi.h  |
 | **Library**           | S4ModApi.lib    |
@@ -271,3 +274,5 @@ Not every object and type is yet added to the list. Plants are very incomplete a
 ## See also
 
 [ISettlers4Api](ISettlers4Api)
+
+[ISettlers4Api::EntityGetClass](EntityGetClass.md)
